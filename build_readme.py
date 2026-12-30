@@ -15,3 +15,12 @@ o+=["## Люди","","| Имя | Годы | Основание | Источни�
 for p in D["people"].values():
     if not p.get("hidden"): o.append(f"| {p['name']} | {p['life']} | {'гипотеза' if p['status']=='hypothesis' else 'один источник'} | {L(p['src'])} |")
 (R/"README.md").write_text("\n".join(o)+"\n",encoding="utf-8")
+
+# Версия data.js в index.html, чтобы браузер не показывал старые данные из кэша.
+import hashlib, pathlib, re
+_root = pathlib.Path(__file__).resolve().parent
+_v = hashlib.sha256((_root / "data.js").read_bytes()).hexdigest()[:10]
+_page = _root / "index.html"
+_html, _n = re.subn(r'src="data\.js(\?v=\w+)?"', f'src="data.js?v={_v}"', _page.read_text(encoding="utf-8"))
+assert _n == 1, "В index.html не найден data.js"
+_page.write_text(_html, encoding="utf-8")
