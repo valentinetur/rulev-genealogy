@@ -52,7 +52,7 @@ footer{margin:50px 0 30px;padding-top:16px;border-top:1px solid var(--line);colo
 <section aria-labelledby="ht"><h2 id="ht">Древо</h2><p>Слева младшее поколение, вправо уходят предки. Живые родственники скрыты.</p>
 <div class="bar"><input id="q" type="search" placeholder="Имя или фамилия" aria-label="Найти человека в древе"><div id="br" class="bar" style="margin:0" role="group" aria-label="Ветвь"></div>
 <button id="minus" aria-label="Уменьшить древо">−</button><button id="plus" aria-label="Увеличить древо">+</button><button id="all">Развернуть всё</button></div>
-<ul class="legend"><li><i></i>Есть один источник</li><li class="h"><i></i>Гипотеза или только семейное дерево</li><li class="x"><i></i>Данные скрыты</li></ul>
+<ul class="legend"><li><i></i>Есть источник</li><li class="h"><i></i>Гипотеза или только семейное дерево</li><li class="x"><i></i>Данные скрыты</li></ul>
 <div id="view" tabindex="0" role="region" aria-label="Древо, прокручивается"><div id="size"><div id="tree"></div></div></div>
 <p id="msg" class="meta" role="status"></p></section>
 <section><h2>Находки</h2><p>Новые сверху. Опровергнутые совпадения тоже здесь, чтобы не искать их снова.</p><ul class="finds" id="finds"></ul></section>
@@ -64,8 +64,8 @@ footer{margin:50px 0 30px;padding-top:16px;border-top:1px solid var(--line);colo
 </div>
 <dialog id="dlg" closedby="any" aria-labelledby="dn"><button id="close" aria-label="Закрыть">×</button><div id="body"></div></dialog>
 <noscript><p class="wrap">Для древа нужен JavaScript. Данные лежат в файле README.md репозитория.</p></noscript>
-<script src="data.js?v=1d6e9c34bf"></script>
-<script src="changes.js?v=6c42f0cb3f"></script>
+<script src="data.js?v=e7e94de282"></script>
+<script src="changes.js?v=33aae1c063"></script>
 <script>
 const D=window.TREE_DATA,$=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",W=206,H=74,GX=54,GY=14;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -92,7 +92,7 @@ function draw(){const T=$("tree");T.replaceChildren();const svg=document.createE
  size=[40+(maxD+1)*(W+GX),40+row*(H+GY)];scale();$("msg").textContent=q?(hits.length?"Найдено: "+hits.length:"В древе такого имени нет"):"";
  if(hits[0]){const v=$("view");v.scrollTo({left:parseFloat(hits[0].style.left)*zoom-60,top:parseFloat(hits[0].style.top)*zoom-120})}}
 function scale(){$("tree").style.cssText=`width:${size[0]}px;height:${size[1]}px;transform:scale(${zoom})`;$("size").style.cssText=`width:${size[0]*zoom}px;height:${size[1]*zoom}px`}
-function show(id){const p=D.people[id],b=$("body");b.replaceChildren();const h=el("h2","",p.name);h.id="dn";b.append(h,el("div","meta",[p.life,p.place].filter(Boolean).join(" · ")),el("p","meta",p.status==="hypothesis"?"Родство с младшим поколением: гипотеза, документа нет.":"Опирается на один источник, нужен второй независимый."));
+function show(id){const p=D.people[id],b=$("body");b.replaceChildren();const h=el("h2","",p.name);h.id="dn";b.append(h,el("div","meta",[p.life,p.place].filter(Boolean).join(" · ")),el("p","meta",p.status==="hypothesis"?"Родство с младшим поколением: гипотеза, документа нет.":p.status==="corroborated"?"Подтверждено двумя независимыми источниками.":"Опирается на один источник, нужен второй независимый."));
  const u=el("ul");p.facts.forEach(f=>u.append(el("li","",f)));b.append(u);if(p.next){const n=el("p");n.append(el("b","","Что искать: "),p.next);b.append(n)}b.append(srcs(p.src));$("dlg").showModal()}
 $("close").onclick=()=>$("dlg").close();
 if(!("closedBy" in HTMLDialogElement.prototype))$("dlg").addEventListener("click",e=>{if(e.target===$("dlg")){const r=$("dlg").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("dlg").close()}});
