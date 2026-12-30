@@ -33,6 +33,9 @@ button.p:hover{border-color:var(--acc)}.hit .p{box-shadow:0 0 0 3px var(--yel)}.
 .finds{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.finds li{display:grid;grid-template-columns:150px 1fr;gap:4px 22px;padding:16px 0;border-bottom:1px solid var(--line)}
 .finds h3{margin:0 0 4px;font-size:1.05rem}.finds p{margin:0 0 6px;max-width:70ch}.meta{font-size:.86rem;color:var(--mut)}.k{font-weight:600;display:block}.found{color:var(--ok)}.ruled{color:var(--no)}.lead{color:var(--acc)}
 a{color:var(--acc)}.src{font-size:.88rem;display:flex;flex-wrap:wrap;gap:3px 16px;overflow-wrap:anywhere}
+.log details{border-bottom:1px solid var(--line)}.log{border-top:1px solid var(--line)}.log summary{cursor:pointer;padding:13px 4px;overflow-wrap:anywhere}.log summary b{font-weight:600}.log summary .meta{display:block;margin-left:1.1em}
+.log ul{list-style:none;margin:0 0 12px;padding:0 0 0 1.1em}.log li{padding:7px 0;overflow-wrap:anywhere}.op{font-weight:600}.op.add{color:var(--ok)}.op.del{color:var(--no)}.op.edit,.op.fix{color:var(--acc)}
+.log dl{margin:4px 0 6px;padding-left:12px;border-left:3px solid var(--line);font-size:.92rem}.log dt{font-weight:600}.log dd{margin:0 0 4px}.log>details>.all{margin:0 0 6px 1.1em}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;padding:0;list-style:none}.books li{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--card);font-variant-numeric:tabular-nums}.books small{display:block;color:var(--mut)}.books .dig{border-color:var(--ok);border-width:2px}.books .key{border-color:var(--yel);border-width:3px}
 .cand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}.cand h3{font-size:1.05rem;margin:0 0 4px}.cand p{margin:0 0 6px}
 dialog{width:min(520px,calc(100vw - 24px));max-height:86dvh;border:1px solid var(--line);border-top:6px solid var(--yel);border-radius:12px;background:var(--card);color:var(--ink);padding:22px}dialog::backdrop{background:#0b1117a8}
@@ -44,7 +47,7 @@ footer{margin:50px 0 30px;padding-top:16px;border-top:1px solid var(--line);colo
 <body>
 <div class="wrap">
 <header><h1>Род Рулёвых</h1>
-<p>Предки из Забайкалья, Красноярского края и центральной России. Нажмите на человека, чтобы увидеть, что о нём известно и откуда. Обновлено <time id="upd"></time>.</p></header>
+<p>Предки из Забайкалья, Красноярского края и центральной России. Нажмите на человека, чтобы увидеть, что о нём известно и откуда. Обновлено <time id="upd"></time>. <a href="#log">Что изменилось</a></p></header>
 <main>
 <section aria-labelledby="ht"><h2 id="ht">Древо</h2><p>Слева младшее поколение, вправо уходят предки. Живые родственники скрыты.</p>
 <div class="bar"><input id="q" type="search" placeholder="Имя или фамилия" aria-label="Найти человека в древе"><div id="br" class="bar" style="margin:0" role="group" aria-label="Ветвь"></div>
@@ -53,6 +56,7 @@ footer{margin:50px 0 30px;padding-top:16px;border-top:1px solid var(--line);colo
 <div id="view" tabindex="0" role="region" aria-label="Древо, прокручивается"><div id="size"><div id="tree"></div></div></div>
 <p id="msg" class="meta" role="status"></p></section>
 <section><h2>Находки</h2><p>Новые сверху. Опровергнутые совпадения тоже здесь, чтобы не искать их снова.</p><ul class="finds" id="finds"></ul></section>
+<section><h2 id="log">Журнал изменений</h2><p>Нажмите на строку, чтобы увидеть, что добавлено, изменено или удалено. Время указано с часовым поясом.</p><div class="log" id="changes"></div></section>
 <section><h2>Книги прихода Мензы</h2><p>Номера дел в Забайкальском архиве, фонд Ф-282, опись 3. Зелёная рамка: книга оцифрована. Жёлтая: 1906 год, где должна быть запись о рождении Михаила Забелина.</p><ul class="books" id="books"></ul></section>
 <section><h2>Возможные родственники</h2><p>Родство не доказано, поэтому в древе их нет.</p><div class="cand" id="cand"></div></section>
 </main>
@@ -60,11 +64,14 @@ footer{margin:50px 0 30px;padding-top:16px;border-top:1px solid var(--line);colo
 </div>
 <dialog id="dlg" closedby="any" aria-labelledby="dn"><button id="close" aria-label="Закрыть">×</button><div id="body"></div></dialog>
 <noscript><p class="wrap">Для древа нужен JavaScript. Данные лежат в файле README.md репозитория.</p></noscript>
-<script src="data.js?v=810a6e661d"></script>
+<script src="data.js?v=9e74585ef3"></script>
+<script src="changes.js?v=6ab583ed02"></script>
 <script>
 const D=window.TREE_DATA,$=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",W=206,H=74,GX=54,GY=14;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ru=d=>new Date(d+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/ г\.$/,"");
+const when=s=>{const m=s.match(/T(\d\d:\d\d)(?::\d\d)?([+-])(\d\d):(\d\d)$/);return ru(s.slice(0,10))+(m?`, ${m[1]} (UTC${m[2]}${+m[3]}${m[4]==="00"?"":":"+m[4]})`:"")};
+const ext=(t,u)=>{const l=el("a","",t);l.href=u;l.target="_blank";l.rel="noopener noreferrer";return l};
 const srcs=a=>{const b=el("div","src");a.forEach(k=>{const s=D.sources[k];if(s.u){const l=el("a","",s.t);l.href=s.u;l.target="_blank";l.rel="noopener noreferrer";b.append(l)}else b.append(el("span","",s.t+(s.n?". "+s.n:"")))});return b};
 let zoom=1,closed=new Set(),branch="",size=[0,0];
 function draw(){const T=$("tree");T.replaceChildren();const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");T.append(svg);let row=0,maxD=0;
@@ -92,11 +99,18 @@ if(!("closedBy" in HTMLDialogElement.prototype))$("dlg").addEventListener("click
 const bs=[["","Все"],...Object.entries(D.branches)];bs.forEach(([k,t])=>{const b=el("button","",t);b.setAttribute("aria-pressed",String(!k));b.onclick=()=>{branch=k;[...$("br").children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)));draw()};$("br").append(b)});
 $("q").oninput=()=>{if($("q").value.trim())closed.clear();draw()};$("all").onclick=()=>{closed.clear();draw()};
 $("plus").onclick=()=>{zoom=Math.min(1.6,zoom+.15);scale()};$("minus").onclick=()=>{zoom=Math.max(.4,zoom-.15);scale()};
-$("upd").textContent=ru(D.updated);$("upd").dateTime=D.updated;
+$("upd").textContent=when(D.updated);$("upd").dateTime=D.updated;
 const K={found:"Найдено",ruled:"Опровергнуто",lead:"Зацепка"};
-D.finds.forEach(f=>{const l=el("li"),m=el("div","meta"),c=el("div");m.append(el("span","k "+f.k,K[f.k]),el("span","",D.branches[f.b]+", "+ru(f.d).replace(/ \d{4}.*/,"")));c.append(el("h3","",f.t),el("p","",f.x),srcs(f.s));l.append(m,c);$("finds").append(l)});
+D.finds.forEach(f=>{const l=el("li"),m=el("div","meta"),c=el("div");m.append(el("span","k "+f.k,K[f.k]),el("span","",D.branches[f.b]+", "+when(f.d)));c.append(el("h3","",f.t),el("p","",f.x),srcs(f.s));l.append(m,c);$("finds").append(l)});
 D.books.forEach(([y,n,d,k])=>{const l=el("li",(d?"dig ":"")+(k?"key":""),String(y));l.append(el("small","","д. "+n+(d?", цифра":"")));$("books").append(l)});
 D.candidates.forEach(c=>{const d=el("div");d.append(el("h3","",c.n),el("p","",c.w),srcs(c.s));$("cand").append(d)});
+const OP={add:"Добавлено",edit:"Изменено",del:"Удалено",fix:"Исправлено"};
+window.TREE_CHANGES.forEach(e=>{const d=el("details"),s=el("summary"),u=el("ul"),n={};e.items.forEach(i=>n[i.op]=(n[i.op]||0)+1);
+ s.append(el("b","",e.t),el("span","meta",when(e.at)+" · "+Object.keys(OP).filter(k=>n[k]).map(k=>OP[k].toLowerCase()+": "+n[k]).join(", ")));
+ e.items.forEach(i=>{const l=el("li");l.append(el("span","op "+i.op,OP[i.op]+". "),i.t);
+  if(i.c){const dl=el("dl");i.c.forEach(([f,a,b])=>dl.append(el("dt","",f),el("dd","","Было: "+a),el("dd","","Стало: "+b)));l.append(dl)}
+  if(i.l){const b=el("div","src");i.l.forEach(([t,x])=>b.append(ext(t,x)));l.append(b)}u.append(l)});
+ const a=el("p","all");a.append(ext("Все правки в файлах на GitHub",e.url));d.append(s,a,u);$("changes").append(d)});
 draw();
 const r0=document.querySelector(".node");$("view").scrollTop=Math.max(0,parseFloat(r0.style.top)-$("view").clientHeight/2+37);
 </script>
