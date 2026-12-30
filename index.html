@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Род Рулёвых: древо и находки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d3557'/%3E%3Cpath d='M3 8h4M7 4v8M7 4h6M7 12h6' stroke='%23f2b705' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f5;--card:#fff;--ink:#17222e;--mut:#51606f;--line:#b9c5d0;--acc:#1d4e7e;--yel:#e0a800;--ok:#1f6f54;--no:#9b3d2e;font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#111920;--card:#1b262f;--ink:#e6edf3;--mut:#a3b2bf;--line:#3b4b59;--acc:#8cc0ee;--yel:#f2c230;--ok:#76cfae;--no:#f09a88}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{padding:36px 0 18px}h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+header p{max-width:64ch;margin:0;color:var(--mut)}h2{font-size:1.4rem;margin:44px 0 6px}h2+p{margin:0 0 16px;color:var(--mut);max-width:68ch}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}
+.bar button,.bar input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:42px}
+.bar input{flex:1 1 200px;max-width:320px;min-width:0}.bar button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.88rem;color:var(--mut);margin:0 0 10px;padding:0;list-style:none}
+.legend i{display:inline-block;width:26px;border-top:3px solid var(--ok);vertical-align:middle;margin-right:7px}.legend .h i{border-top:3px dashed var(--yel)}.legend .x i{border-top:3px dotted var(--mut)}
+#view{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:78vh;overscroll-behavior-x:contain}
+#size{position:relative}#tree{position:relative;transform-origin:0 0}#tree svg{position:absolute;inset:0;overflow:visible}
+path{fill:none;stroke:var(--ok);stroke-width:2}path.hypothesis{stroke:var(--yel);stroke-dasharray:6 5}path.hidden{stroke:var(--mut);stroke-dasharray:2 5}
+.node{position:absolute;width:206px;height:74px}
+.p{width:100%;height:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;padding:7px 20px 7px 10px;line-height:1.22;font-size:.88rem;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.p b{font-weight:600}.p span{color:var(--mut);font-size:.8rem;font-variant-numeric:tabular-nums}.hypothesis .p{border-left-color:var(--yel);border-left-style:dashed}.hidden .p{border-left:5px dotted var(--mut);color:var(--mut);cursor:default}
+button.p:hover{border-color:var(--acc)}.hit .p{box-shadow:0 0 0 3px var(--yel)}.dim{opacity:.3}
+.tg{position:absolute;right:-13px;top:24px;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);line-height:1;font-weight:700}
+.tg::after{content:"";position:absolute;inset:-9px}
+.finds{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.finds li{display:grid;grid-template-columns:150px 1fr;gap:4px 22px;padding:16px 0;border-bottom:1px solid var(--line)}
+.finds h3{margin:0 0 4px;font-size:1.05rem}.finds p{margin:0 0 6px;max-width:70ch}.meta{font-size:.86rem;color:var(--mut)}.k{font-weight:600;display:block}.found{color:var(--ok)}.ruled{color:var(--no)}.lead{color:var(--acc)}
+a{color:var(--acc)}.src{font-size:.88rem;display:flex;flex-wrap:wrap;gap:3px 16px;overflow-wrap:anywhere}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;padding:0;list-style:none}.books li{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--card);font-variant-numeric:tabular-nums}.books small{display:block;color:var(--mut)}.books .dig{border-color:var(--ok);border-width:2px}.books .key{border-color:var(--yel);border-width:3px}
+.cand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}.cand h3{font-size:1.05rem;margin:0 0 4px}.cand p{margin:0 0 6px}
+dialog{width:min(520px,calc(100vw - 24px));max-height:86dvh;border:1px solid var(--line);border-top:6px solid var(--yel);border-radius:12px;background:var(--card);color:var(--ink);padding:22px}dialog::backdrop{background:#0b1117a8}
+dialog h2{margin:0 40px 2px 0}dialog ul{padding-left:20px}dialog .src{flex-direction:column}#close{position:absolute;right:12px;top:12px;width:42px;height:42px;border:0;background:none;font-size:1.5rem}
+footer{margin:50px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+@media(max-width:600px){.finds li{grid-template-columns:1fr}.meta{display:flex;gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Род Рулёвых</h1>
+<p>Предки из Забайкалья, Красноярского края и центральной России. Нажмите на человека, чтобы увидеть, что о нём известно и откуда. Обновлено <time id="upd"></time>.</p></header>
+<main>
+<section aria-labelledby="ht"><h2 id="ht">Древо</h2><p>Слева младшее поколение, вправо уходят предки. Живые родственники скрыты.</p>
+<div class="bar"><input id="q" type="search" placeholder="Имя или фамилия" aria-label="Найти человека в древе"><div id="br" class="bar" style="margin:0" role="group" aria-label="Ветвь"></div>
+<button id="minus" aria-label="Уменьшить древо">−</button><button id="plus" aria-label="Увеличить древо">+</button><button id="all">Развернуть всё</button></div>
+<ul class="legend"><li><i></i>Есть один источник</li><li class="h"><i></i>Гипотеза или только семейное дерево</li><li class="x"><i></i>Данные скрыты</li></ul>
+<div id="view" tabindex="0" role="region" aria-label="Древо, прокручивается"><div id="size"><div id="tree"></div></div></div>
+<p id="msg" class="meta" role="status"></p></section>
+<section><h2>Находки</h2><p>Новые сверху. Опровергнутые совпадения тоже здесь, чтобы не искать их снова.</p><ul class="finds" id="finds"></ul></section>
+<section><h2>Книги прихода Мензы</h2><p>Номера дел в Забайкальском архиве, фонд Ф-282, опись 3. Зелёная рамка: книга оцифрована. Жёлтая: 1906 год, где должна быть запись о рождении Михаила Забелина.</p><ul class="books" id="books"></ul></section>
+<section><h2>Возможные родственники</h2><p>Родство не доказано, поэтому в древе их нет.</p><div class="cand" id="cand"></div></section>
+</main>
+<footer>Ни одна связь пока не подтверждена двумя независимыми источниками. Сведения о живых людях, семейные фотографии и письма не публикуются.</footer>
+</div>
+<dialog id="dlg" closedby="any" aria-labelledby="dn"><button id="close" aria-label="Закрыть">×</button><div id="body"></div></dialog>
+<noscript><p class="wrap">Для древа нужен JavaScript. Данные лежат в файле README.md репозитория.</p></noscript>
+<script src="data.js"></script>
+<script>
+const D=window.TREE_DATA,$=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",W=206,H=74,GX=54,GY=14;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ru=d=>new Date(d+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/ г\.$/,"");
+const srcs=a=>{const b=el("div","src");a.forEach(k=>{const s=D.sources[k];if(s.u){const l=el("a","",s.t);l.href=s.u;l.target="_blank";l.rel="noopener noreferrer";b.append(l)}else b.append(el("span","",s.t+(s.n?". "+s.n:"")))});return b};
+let zoom=1,closed=new Set(),branch="",size=[0,0];
+function draw(){const T=$("tree");T.replaceChildren();const svg=document.createElementNS(NS,"svg");svg.setAttribute("aria-hidden","true");T.append(svg);let row=0,maxD=0;
+ const q=$("q").value.trim().toLowerCase().replaceAll("ё","е");let hits=[];
+ (function place(id,d){const p=D.people[id],kids=closed.has(id)?[]:p.parents.filter(Boolean);maxD=Math.max(maxD,d);
+  const n=el("div","node "+(p.hidden?"hidden":p.status)),b=el(p.hidden?"div":"button","p");
+  if(p.hidden){b.append(el("b","","Данные скрыты"),el("span","","Живущий или статус неизвестен"))}
+  else{b.append(el("b","",p.short||p.name),el("span","",p.life));b.onclick=()=>show(id);
+   if(q&&(p.name).toLowerCase().replaceAll("ё","е").includes(q)){n.classList.add("hit");hits.push(n)}}
+  n.append(b);
+  if(branch&&p.branch!==branch)n.classList.add("dim");
+  const x=20+d*(W+GX);T.append(n);
+  const ys=kids.map(k=>[k,place(k,d+1)]);const y=ys.length?(ys[0][1]+ys.at(-1)[1])/2:20+(row++)*(H+GY);
+  n.style.left=x+"px";n.style.top=y+"px";
+  ys.forEach(([k,ky])=>{const c=D.people[k],l=document.createElementNS(NS,"path"),a=x+W,e=x+W+GX,m=(a+e)/2;l.setAttribute("d",`M${a} ${y+H/2}C${m} ${y+H/2} ${m} ${ky+H/2} ${e} ${ky+H/2}`);l.setAttribute("class",(p.hidden||c.hidden)?"hidden":c.edge||(k==="pavel"||c.status==="hypothesis"?"hypothesis":"single"));svg.append(l)});
+  if(p.parents.some(Boolean)){const o=closed.has(id),t=el("button","tg",o?"+":"−");t.setAttribute("aria-expanded",String(!o));t.setAttribute("aria-label",(o?"Показать":"Скрыть")+" предков: "+(p.hidden?"скрытый человек":p.name));t.onclick=()=>{o?closed.delete(id):closed.add(id);draw()};n.append(t)}
+  return y})("root",0);
+ size=[40+(maxD+1)*(W+GX),40+row*(H+GY)];scale();$("msg").textContent=q?(hits.length?"Найдено: "+hits.length:"В древе такого имени нет"):"";
+ if(hits[0]){const v=$("view");v.scrollTo({left:parseFloat(hits[0].style.left)*zoom-60,top:parseFloat(hits[0].style.top)*zoom-120})}}
+function scale(){$("tree").style.cssText=`width:${size[0]}px;height:${size[1]}px;transform:scale(${zoom})`;$("size").style.cssText=`width:${size[0]*zoom}px;height:${size[1]*zoom}px`}
+function show(id){const p=D.people[id],b=$("body");b.replaceChildren();const h=el("h2","",p.name);h.id="dn";b.append(h,el("div","meta",[p.life,p.place].filter(Boolean).join(" · ")),el("p","meta",p.status==="hypothesis"?"Родство с младшим поколением: гипотеза, документа нет.":"Опирается на один источник, нужен второй независимый."));
+ const u=el("ul");p.facts.forEach(f=>u.append(el("li","",f)));b.append(u);if(p.next){const n=el("p");n.append(el("b","","Что искать: "),p.next);b.append(n)}b.append(srcs(p.src));$("dlg").showModal()}
+$("close").onclick=()=>$("dlg").close();
+if(!("closedBy" in HTMLDialogElement.prototype))$("dlg").addEventListener("click",e=>{if(e.target===$("dlg")){const r=$("dlg").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("dlg").close()}});
+const bs=[["","Все"],...Object.entries(D.branches)];bs.forEach(([k,t])=>{const b=el("button","",t);b.setAttribute("aria-pressed",String(!k));b.onclick=()=>{branch=k;[...$("br").children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)));draw()};$("br").append(b)});
+$("q").oninput=()=>{if($("q").value.trim())closed.clear();draw()};$("all").onclick=()=>{closed.clear();draw()};
+$("plus").onclick=()=>{zoom=Math.min(1.6,zoom+.15);scale()};$("minus").onclick=()=>{zoom=Math.max(.4,zoom-.15);scale()};
+$("upd").textContent=ru(D.updated);$("upd").dateTime=D.updated;
+const K={found:"Найдено",ruled:"Опровергнуто",lead:"Зацепка"};
+D.finds.forEach(f=>{const l=el("li"),m=el("div","meta"),c=el("div");m.append(el("span","k "+f.k,K[f.k]),el("span","",D.branches[f.b]+", "+ru(f.d).replace(/ \d{4}.*/,"")));c.append(el("h3","",f.t),el("p","",f.x),srcs(f.s));l.append(m,c);$("finds").append(l)});
+D.books.forEach(([y,n,d,k])=>{const l=el("li",(d?"dig ":"")+(k?"key":""),String(y));l.append(el("small","","д. "+n+(d?", цифра":"")));$("books").append(l)});
+D.candidates.forEach(c=>{const d=el("div");d.append(el("h3","",c.n),el("p","",c.w),srcs(c.s));$("cand").append(d)});
+draw();
+const r0=document.querySelector(".node");$("view").scrollTop=Math.max(0,parseFloat(r0.style.top)-$("view").clientHeight/2+37);
+</script>
+</body></html>
